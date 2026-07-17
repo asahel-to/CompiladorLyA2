@@ -1,0 +1,14 @@
+; NAVARRO RAMIREZ GERSON ASAHEL
+.MODEL SMALL
+.STACK
+.DATA
+a dw 3
+b dw 5
+.CODE
+MOV AX,@data
+MOV DS, AX
+
+
+
+
+; [SOURCE]: C:\Users\asahe\OneDrive\Documentos\NetBeansProjects\ArbolExpresiones\e1.asm
