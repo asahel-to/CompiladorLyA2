@@ -6,6 +6,7 @@ package arbolE;
 
 import java.awt.Image;
 import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -28,6 +29,31 @@ public class FramePrincipal extends javax.swing.JFrame {
     Image imagens = iconos.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
     jLabel3.setIcon(new ImageIcon(imagens));
     jLabel3.setText(""); // quita el texto si quieres solo la imagen
+    
+    // Conectar botones a sus ventanas
+    jButton3.addActionListener(new java.awt.event.ActionListener() {
+        public void actionPerformed(java.awt.event.ActionEvent evt) {
+            abrirTripletas();
+        }
+    });
+    
+    jButton5.addActionListener(new java.awt.event.ActionListener() {
+        public void actionPerformed(java.awt.event.ActionEvent evt) {
+            abrirCuadruplos();
+        }
+    });
+    
+    jButton4.addActionListener(new java.awt.event.ActionListener() {
+        public void actionPerformed(java.awt.event.ActionEvent evt) {
+            abrirDescripcion();
+        }
+    });
+    
+    jButton7.addActionListener(new java.awt.event.ActionListener() {
+        public void actionPerformed(java.awt.event.ActionEvent evt) {
+            abrirCodigoIntermedio();
+        }
+    });
     }
 
     /**
@@ -240,18 +266,52 @@ public class FramePrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
-        // TODO add your handling code here:
+        this.dispose();
     }//GEN-LAST:event_jButton10ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-       // 1. Indicar qué ventana quieres abrir
-Frrinterfaz ventana = new Frrinterfaz();
-ventana.setVisible(true);
-ventana.setLocationRelativeTo(null);
-
-// 2. Cerrar la ventana actual
-this.dispose();
+        Frrinterfaz ventana = new Frrinterfaz();
+        ventana.setVisible(true);
+        ventana.setLocationRelativeTo(null);
+        this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
+    
+    private void abrirTripletas() {
+        Nodo arbol = Frrinterfaz.getArbolCompilado();
+        if (arbol == null) {
+            JOptionPane.showMessageDialog(this, 
+                "Primero debe compilar una expresion en 'Arbol de Expresion'.", 
+                "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        GeneradorTripletas generador = new GeneradorTripletas();
+        java.util.ArrayList<Tripleta> lista = generador.generar(arbol);
+        FrameTripletas frame = new FrameTripletas(lista);
+        frame.setVisible(true);
+    }
+    
+    private void abrirCuadruplos() {
+        Nodo arbol = Frrinterfaz.getArbolCompilado();
+        if (arbol == null) {
+            JOptionPane.showMessageDialog(this, 
+                "Primero debe compilar una expresion en 'Arbol de Expresion'.", 
+                "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        FrameCuadruplos frame = new FrameCuadruplos(arbol);
+        frame.setVisible(true);
+    }
+    
+    private void abrirDescripcion() {
+        FrameDescripcion frame = new FrameDescripcion();
+        frame.setVisible(true);
+    }
+    
+    private void abrirCodigoIntermedio() {
+        Frrinterfaz ventana = new Frrinterfaz();
+        ventana.setVisible(true);
+        ventana.setLocationRelativeTo(null);
+    }
 
     /**
      * @param args the command line arguments

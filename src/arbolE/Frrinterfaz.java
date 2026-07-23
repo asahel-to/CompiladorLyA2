@@ -35,6 +35,18 @@ public class Frrinterfaz extends javax.swing.JFrame {
     private String derecho;
     private String emuLocal;
     
+    // Referencia estática para compartir el árbol compilado
+    private static Nodo arbolCompilado = null;
+    private static Frrinterfaz instanciaActual = null;
+    
+    public static Nodo getArbolCompilado() {
+        return arbolCompilado;
+    }
+    
+    public static Frrinterfaz getInstanciaActual() {
+        return instanciaActual;
+    }
+    
  public Frrinterfaz() {
     initComponents();
     nPolaca ="";
@@ -59,6 +71,24 @@ public class Frrinterfaz extends javax.swing.JFrame {
         }
     });
 
+    jButtonTripletas.setBackground(new java.awt.Color(204, 204, 204));
+    jButtonTripletas.setFont(new java.awt.Font("Segoe UI", 1, 12));
+    jButtonTripletas.setText("Tripletas");
+    jButtonTripletas.addActionListener(new java.awt.event.ActionListener() {
+        public void actionPerformed(java.awt.event.ActionEvent evt) {
+            abrirTripletas();
+        }
+    });
+
+    jButtonCuadruplos.setBackground(new java.awt.Color(204, 204, 204));
+    jButtonCuadruplos.setFont(new java.awt.Font("Segoe UI", 1, 12));
+    jButtonCuadruplos.setText("Cuadruplos");
+    jButtonCuadruplos.addActionListener(new java.awt.event.ActionListener() {
+        public void actionPerformed(java.awt.event.ActionEvent evt) {
+            abrirCuadruplos();
+        }
+    });
+
         jButtonGenReglas = new javax.swing.JButton();
         jButtonGenReglas.setBackground(new java.awt.Color(204, 204, 204));
     jButtonGenReglas.setFont(new java.awt.Font("Segoe UI", 1, 12));
@@ -72,6 +102,18 @@ public class Frrinterfaz extends javax.swing.JFrame {
     jButton4.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
             jButton4ActionPerformed(evt);
+        }
+    });
+    
+    jButtonTripletas.addActionListener(new java.awt.event.ActionListener() {
+        public void actionPerformed(java.awt.event.ActionEvent evt) {
+            abrirTripletas();
+        }
+    });
+    
+    jButtonCuadruplos.addActionListener(new java.awt.event.ActionListener() {
+        public void actionPerformed(java.awt.event.ActionEvent evt) {
+            abrirCuadruplos();
         }
     });
 }//
@@ -116,6 +158,8 @@ public class Frrinterfaz extends javax.swing.JFrame {
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
+        jButtonTripletas = new javax.swing.JButton();
+        jButtonCuadruplos = new javax.swing.JButton();
         jButton5 = new javax.swing.JButton();
         jBotonOp = new javax.swing.JButton();
 
@@ -297,6 +341,14 @@ public class Frrinterfaz extends javax.swing.JFrame {
         jButton4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton4.setText("CLEAN");
 
+        jButtonTripletas.setBackground(new java.awt.Color(204, 204, 204));
+        jButtonTripletas.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButtonTripletas.setText("Tripletas");
+
+        jButtonCuadruplos.setBackground(new java.awt.Color(204, 204, 204));
+        jButtonCuadruplos.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButtonCuadruplos.setText("Cuadruplos");
+
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
         jPanel5Layout.setHorizontalGroup(
@@ -305,14 +357,18 @@ public class Frrinterfaz extends javax.swing.JFrame {
                 .addGap(29, 29, 29)
                 .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jNotacionPolaca, javax.swing.GroupLayout.PREFERRED_SIZE, 317, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jNotacionPolaca, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jButtonTripletas, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(66, 66, 66))
+                .addComponent(jButtonCuadruplos, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -322,8 +378,10 @@ public class Frrinterfaz extends javax.swing.JFrame {
                         .addContainerGap()
                         .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(jButtonTripletas, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButtonCuadruplos, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel5Layout.createSequentialGroup()
                         .addGap(18, 18, 18)
                         .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -427,14 +485,20 @@ public class Frrinterfaz extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-        String datos="";
-        Arbol a= new Arbol();
-        datos = jTextPane1.getText();
-        
+        String datos = jTextPane1.getText();
+        if (datos == null || datos.trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Ingrese una expresion primero.", "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        Arbol a = new Arbol();
         Nodo arbolExpresion = a.crear(datos);
+        arbolCompilado = arbolExpresion;
+        instanciaActual = this;
+        jTextArea5.setText("");
         jTextArea5.append(a.getReglasEjecutadas());
-        
+        intermedio(arbolExpresion);
+        jTextArea1.setText("");
+        jTextArea1.append(arbolExpresion.getCodigoIntermedio());
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jNotacionPolacaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jNotacionPolacaActionPerformed
@@ -576,6 +640,30 @@ public class Frrinterfaz extends javax.swing.JFrame {
         jTextArea5.setText("");
         jTextArea1.setText("");
         jNotacionPolaca.setText("");
+    }
+    
+    private void abrirTripletas() {
+        if (arbolCompilado == null) {
+            JOptionPane.showMessageDialog(this,
+                "Primero debe compilar una expresion.",
+                "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        GeneradorTripletas generador = new GeneradorTripletas();
+        java.util.ArrayList<Tripleta> lista = generador.generar(arbolCompilado);
+        FrameTripletas frame = new FrameTripletas(lista);
+        frame.setVisible(true);
+    }
+    
+    private void abrirCuadruplos() {
+        if (arbolCompilado == null) {
+            JOptionPane.showMessageDialog(this,
+                "Primero debe compilar una expresion.",
+                "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        FrameCuadruplos frame = new FrameCuadruplos(arbolCompilado);
+        frame.setVisible(true);
     }
 
     private void jBotonOpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBotonOpActionPerformed
@@ -766,6 +854,8 @@ public class Frrinterfaz extends javax.swing.JFrame {
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButtonGenReglas;
     private javax.swing.JButton jButton5;
+    private javax.swing.JButton jButtonTripletas;
+    private javax.swing.JButton jButtonCuadruplos;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
